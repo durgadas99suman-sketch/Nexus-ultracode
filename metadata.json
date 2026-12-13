@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Ultra Code",
+  "description": "AI-powered Android phone operator with BYOK multi-provider intelligence, Accessibility and MediaProjection control, structured tool-calling agent engine, and local Emergency Stop safety controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
