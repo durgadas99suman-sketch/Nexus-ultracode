@@ -1,0 +1,55 @@
+name: Extract Gemini Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Find Gemini ZIP
+        run: |
+          mapfile -t zips < <(
+            find . -maxdepth 2 -type f \
+              -iname '*.zip' \
+              -not -path './.git/*'
+          )
+
+          if [ "${#zips[@]}" -ne 1 ]; then
+            echo "Expected exactly one ZIP file."
+            exit 1
+          fi
+
+          echo "ZIP_FILE=${zips[0]}" >> "$GITHUB_ENV"
+
+      - name: Extract project
+        run: |
+          mkdir -p "$RUNNER_TEMP/nexus"
+          unzip -q "$ZIP_FILE" -d "$RUNNER_TEMP/nexus"
+
+          rsync -av \
+            --exclude='.github/workflows/build.yml' \
+            "$RUNNER_TEMP/nexus/" ./
+
+      - name: Save extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No extracted changes."
+            exit 0
+          fi
+
+          git commit -m "Extract Gemini Android project"
+          git push origin "HEAD:$GITHUB_REF_NAME"
