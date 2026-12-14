@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nexus Ultra Code</string>
+    <string name="app_tagline">AI • CONTROL • CREATE</string>
+    <string name="app_version">v0.1 Alpha</string>
+    <string name="accessibility_service_label">Nexus Ultra Code Operator</string>
+    <string name="accessibility_service_description">Allows Nexus Ultra Code to read on-screen UI elements (with sensitive password/OTP/payment redaction) and perform user-approved taps, scrolls, swipes, text input, and navigation actions. You can stop automation immediately at any time via the Emergency Stop button.</string>
+    <string name="notification_channel_automation_name">Active Automation</string>
+    <string name="notification_channel_automation_desc">Visible status and immediate Emergency Stop controls while Nexus Ultra Code automation is running.</string>
+    <string name="notification_channel_capture_name">Screen Vision Capture</string>
+    <string name="notification_channel_capture_desc">Active while user-approved MediaProjection screen observation is enabled.</string>
+    <string name="emergency_stop">EMERGENCY STOP</string>
+</resources>
